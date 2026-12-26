@@ -1,0 +1,15 @@
+# Terraform (o estado guarda as chaves da VPN em texto claro)
+.terraform/
+*.tfstate*
+tfplan
+*.tfvars
+# Credenciais
+*.json
+!**/package.json
+*.pem
+.env
+# Material de terceiros
+material/
+arquivos/
+__pycache__/
+.DS_Store

@@ -1,0 +1,50 @@
+# Senha em Secret, TLS ate o Cloud SQL e contêiner sem root
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tcb-clinic
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: tcb-clinic}
+  template:
+    metadata:
+      labels: {app: tcb-clinic}
+    spec:
+      containers:
+      - name: tcb-clinic
+        image: __IMG__
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          tcpSocket: {port: 3000}
+        resources:
+          requests: {cpu: 100m, memory: 100Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+        env:
+        - {name: DB_HOST, value: "__IP__"}
+        - {name: DB_USER, value: "app"}
+        - {name: DB_PORT, value: "3306"}
+        - {name: DB_NAME, value: "clinic"}
+        - {name: DB_CA, value: "/etc/db/server-ca.pem"}
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: db-app, key: password}
+        volumeMounts:
+        - {name: db-ca, mountPath: /etc/db, readOnly: true}
+      volumes:
+      - name: db-ca
+        configMap: {name: db-ca}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tcb-clinic
+spec:
+  type: LoadBalancer
+  selector: {app: tcb-clinic}
+  ports:
+  - {protocol: TCP, port: 80, targetPort: 3000}
