@@ -2,6 +2,8 @@
 
 Redes, contêineres, dados e serverless no Google Cloud, com os scripts que rodei, as medições e as evidências.
 
+**Artigo:** [Oito projetos no Google Cloud: de uma VPN multicloud a um onboarding automatizado](https://medium.com/@xyko/oito-projetos-no-google-cloud-de-uma-vpn-multicloud-a-um-onboarding-automatizado-e12a34aeb034)
+
 ![Oito projetos no Google Cloud](imagens/capa.png)
 
 São os oito projetos práticos do Bootcamp Google Cloud (The Cloud Bootcamp), executados entre 23 e 26 de dezembro de 2026. Os cenários e as empresas são fictícios. O material do curso foi gravado há alguns anos, então boa parte do trabalho foi atualizar versões, trocar serviços descontinuados e transformar passos manuais em scripts.
